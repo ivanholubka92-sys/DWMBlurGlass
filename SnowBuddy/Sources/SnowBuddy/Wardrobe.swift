@@ -216,7 +216,7 @@ struct WardrobeView: View {
         }
     }
 
-    private func section<C: View>(_ title: String, _ items: @ViewBuilder () -> C) -> some View {
+    private func section<C: View>(_ title: String, @ViewBuilder _ items: () -> C) -> some View {
         VStack(alignment: .leading, spacing: 8) {
             Text(title.uppercased())
                 .font(.system(size: 11, weight: .semibold))
