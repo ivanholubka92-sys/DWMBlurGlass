@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>Label</key><string>ua.agent.tempmonitor</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>__DIR__/TempMonitor.app/Contents/MacOS/TempMonitor</string>
+	</array>
+	<key>RunAtLoad</key><true/>
+	<!-- Перезапуск лише після збою; кнопка «Вийти» зупиняє програму до наступного входу. -->
+	<key>KeepAlive</key>
+	<dict><key>SuccessfulExit</key><false/></dict>
+	<key>LimitLoadToSessionType</key><string>Aqua</string>
+	<key>ProcessType</key><string>Interactive</string>
+	<key>StandardOutPath</key><string>__DIR__/logs/stdout.log</string>
+	<key>StandardErrorPath</key><string>__DIR__/logs/stderr.log</string>
+</dict>
+</plist>
