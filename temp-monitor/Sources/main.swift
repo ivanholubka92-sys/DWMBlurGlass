@@ -18,7 +18,9 @@ enum Config {
     static let keepLogDays = 30
 
     // Ключі SMC у порядку пріоритету (MacBookPro14,1 / 14,2, Kaby Lake).
-    static let cpuKeys = ["TC0D", "TC0E", "TC0F", "TCXC", "TC0H", "TC0P"]
+    // TCXC — реальна температура кристала (PECI, найгарячіше ядро), як в Intel Power Gadget.
+    // TC0E/TC0F — згладжені оцінки, на цьому MacBook на 3–4 °C нижчі; TC0P — датчик поруч із процесором.
+    static let cpuKeys = ["TCXC", "TC0D", "TC0E", "TC0F", "TC0H", "TC0P"]
     static let cpuCoreKeys = (1...8).map { "TC\($0)C" }
     static let gpuKeys = ["TCGC", "TG0D", "TG0P", "TG0H", "TGDD"]
     static let batteryKeys = ["TB0T", "TB1T", "TB2T"]
