@@ -27,36 +27,36 @@ fi
 
 mkdir -p "$BUILD_DIR"
 if [ "$USE_SWIFTC" = 1 ]; then
-  echo "==> Compiling with swiftc ($ARCH)…"
+  echo "==> Compiling with swiftc ($ARCH)..."
   swiftc -O -parse-as-library -swift-version 5 \
     -target "$ARCH-apple-macos14.0" \
     Sources/SnowBuddy/*.swift \
     -o "$BUILD_DIR/$APP_NAME"
   BIN="$BUILD_DIR/$APP_NAME"
 else
-  echo "==> swift build -c release ($ARCH)…"
+  echo "==> swift build -c release ($ARCH)..."
   swift build -c release --arch "$ARCH"
   BIN="$(swift build -c release --arch "$ARCH" --show-bin-path)/$APP_NAME"
 fi
 
-echo "==> Assembling $APP…"
+echo "==> Assembling ${APP}..."
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 cp "$BIN" "$APP/Contents/MacOS/$APP_NAME"
 cp Resources/Info.plist "$APP/Contents/Info.plist"
 printf 'APPL????' > "$APP/Contents/PkgInfo"
 
-echo "==> Rendering the app icon…"
+echo "==> Rendering the app icon..."
 ICONSET="$BUILD_DIR/AppIcon.iconset"
 rm -rf "$ICONSET"
 if "$APP/Contents/MacOS/$APP_NAME" --export-iconset "$ICONSET" && command -v iconutil >/dev/null 2>&1; then
   iconutil -c icns "$ICONSET" -o "$APP/Contents/Resources/AppIcon.icns" || echo "   (iconutil failed, continuing without icon)"
 fi
 
-echo "==> Ad-hoc code signing…"
+echo "==> Ad-hoc code signing..."
 codesign --force --deep --sign - "$APP"
 
-echo "==> Installing to $DEST…"
+echo "==> Installing to ${DEST}..."
 mkdir -p "$DEST"
 if pgrep -x "$APP_NAME" >/dev/null 2>&1; then
   pkill -x "$APP_NAME" || true
